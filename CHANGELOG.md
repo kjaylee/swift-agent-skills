@@ -1,0 +1,92 @@
+# Changelog
+
+Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩니다.
+
+형식은 [Keep a Changelog](https://keepachangelog.com/ko/1.0.0/)를 따르며,
+이 프로젝트는 [Semantic Versioning](https://semver.org/lang/ko/)을 준수합니다.
+
+## [Unreleased]
+
+### Planned
+- `swift-testing` 스킬 - XCTest 및 Swift Testing 베스트 프랙티스
+- `swift-package-manager` 스킬 - SPM 패키지 관리 가이드
+- `ios-app-architecture` 스킬 - MVVM, TCA 등 아키텍처 패턴
+- Xcode 통합 가이드
+- 더 많은 실전 예제
+
+## [1.0.0] - 2026-01-21
+
+### Added
+- 첫 번째 공식 릴리스! 🎉
+- **swift-best-practices** 스킬 완성
+  - 메모리 관리 및 ARC (3개 규칙)
+  - 성능 최적화 (4개 규칙)
+  - 동시성 (4개 규칙)
+  - 타입 안전성 (3개 규칙)
+  - SwiftUI 최적화 (3개 규칙)
+- 완전한 문서화
+  - README.md
+  - CONTRIBUTING.md
+  - LICENSE (MIT)
+- 자동화 스크립트
+  - install.sh
+  - validate-skills.sh
+  - package-skills.sh
+- CI/CD 파이프라인
+  - GitHub Actions workflow
+  - 자동 검증
+
+### 스킬 내용 통계
+- **총 규칙**: 17개
+- **코드 예제**: 100+ 개
+- **총 줄 수**: 약 4,000줄
+- **다루는 주제**: 
+  - 강한 순환 참조 방지
+  - Copy-on-Write 최적화
+  - async/await 베스트 프랙티스
+  - Actor를 사용한 동시성
+  - SwiftUI State 관리
+  - 그 외 12개 주제
+
+### 지원 환경
+- Swift 5.9+
+- iOS 15+ / macOS 12+ / watchOS 8+ / tvOS 15+
+- Xcode 14.0+
+
+## [0.9.0] - 2026-01-21 (Beta)
+
+### Added
+- 베타 버전 공개
+- 핵심 규칙 13개
+- 기본 문서화
+
+### Changed
+- 규칙 형식 개선
+- 예제 코드 추가
+
+## [0.5.0] - 2026-01-21 (Alpha)
+
+### Added
+- 프로젝트 초기 구조
+- SKILL.md 형식 정의
+- 첫 번째 규칙 작성
+
+---
+
+## 버전 관리 규칙
+
+- **Major (X.0.0)**: 호환성이 깨지는 변경
+- **Minor (0.X.0)**: 새로운 기능 추가 (하위 호환)
+- **Patch (0.0.X)**: 버그 수정 및 개선
+
+## 기여 방법
+
+변경사항을 제안하려면:
+1. Fork this repository
+2. Create your feature branch
+3. Update CHANGELOG.md (Unreleased 섹션에)
+4. Commit your changes
+5. Push to the branch
+6. Create a Pull Request
+
+[CONTRIBUTING.md](CONTRIBUTING.md)에서 자세한 가이드를 확인하세요.

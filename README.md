@@ -36,13 +36,13 @@ Swift 및 SwiftUI 성능 최적화 가이드라인입니다. 8개 카테고리�
 cd ~/.agent/skills
 
 # 이 저장소 클론
-git clone https://github.com/yourusername/swift-agent-skills.git
+git clone https://github.com/kjaylee/swift-agent-skills.git
 ```
 
 또는 Agent Skills CLI를 사용하는 경우:
 
 ```bash
-npx add-skill yourusername/swift-agent-skills
+npx add-skill kjaylee/swift-agent-skills
 ```
 
 ## 사용법
