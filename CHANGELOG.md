@@ -21,6 +21,9 @@ Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩�
 - install.sh: 실패 시 명확한 에러 메시지 출력
 - validate-skills.sh: skills 디렉토리 미존재 시 상세한 가이드 제공
 - validate-skills.sh: 디렉토리 읽기 권한 체크 추가
+- README.md: 카테고리 목록을 실제 구현된 5개로 정정
+- CONTRIBUTING.md: 규칙 작성 언어 가이드를 영문으로 업데이트
+- _template.md: 영문 템플릿으로 변환
 
 ### Fixed
 - README.md에 명시된 규칙 개수 정정 (25개 이상 → 17개)

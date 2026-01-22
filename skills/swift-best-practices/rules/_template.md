@@ -1,65 +1,65 @@
 ---
-title: 규칙 제목 (예: 강한 순환 참조 방지)
+title: Rule Title (e.g., Avoid Retain Cycles)
 impact: CRITICAL | HIGH | MEDIUM-HIGH | MEDIUM | LOW-MEDIUM | LOW
-impactDescription: 예상되는 성능/안정성 향상 (예: 메모리 누수 방지, 2-5× 성능 향상)
-tags: 관련-태그, 쉼표로-구분, swift-concurrency, memory-management
+impactDescription: Expected performance/stability improvement (e.g., Prevent memory leaks, 2-5× performance boost)
+tags: related-tags, comma-separated, swift-concurrency, memory-management
 ---
 
-## 규칙 제목
+## Rule Title
 
-규칙에 대한 간단한 설명을 한두 문장으로 작성합니다.
+Provide a brief description of the rule in one or two sentences.
 
-**잘못된 예시 (문제가 있는 패턴):**
+**Bad Example (Problematic Pattern):**
 
 ```swift
-// 문제가 있는 코드 예시
+// Example of problematic code
 class ViewController: UIViewController {
     var closure: (() -> Void)?
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // self를 강하게 캡처하여 순환 참조 발생
+        // ❌ Strongly captures self, creating retain cycle
         closure = {
             self.updateUI()
         }
     }
-    
+
     func updateUI() {
-        // UI 업데이트 로직
+        // UI update logic
     }
 }
 ```
 
-**올바른 예시 (권장 패턴):**
+**Good Example (Recommended Pattern):**
 
 ```swift
-// 올바른 코드 예시
+// Example of correct code
 class ViewController: UIViewController {
     var closure: (() -> Void)?
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        // [weak self]를 사용하여 순환 참조 방지
+        // ✅ Uses [weak self] to prevent retain cycle
         closure = { [weak self] in
             self?.updateUI()
         }
     }
-    
+
     func updateUI() {
-        // UI 업데이트 로직
+        // UI update logic
     }
 }
 ```
 
-**추가 설명 (선택사항):**
+**Additional Explanation (Optional):**
 
-규칙의 이유, 예외 상황, 주의사항 등을 추가로 설명합니다.
+Provide additional context about the rule's rationale, exceptions, and considerations.
 
-- 왜 이 규칙이 중요한지
-- 어떤 상황에서 적용해야 하는지
-- 주의해야 할 엣지 케이스
+- Why this rule is important
+- When to apply it
+- Edge cases to watch out for
 
-**참고 자료 (선택사항):**
+**References (Optional):**
 
-- [Swift 공식 문서 링크](https://docs.swift.org/)
-- [관련 WWDC 세션](https://developer.apple.com/)
+- [Swift Official Documentation](https://docs.swift.org/)
+- [Related WWDC Session](https://developer.apple.com/)

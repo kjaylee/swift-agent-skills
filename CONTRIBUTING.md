@@ -10,7 +10,8 @@ Swift Agent Skills에 기여해 주셔서 감사합니다! 🎉
    - YAML frontmatter 사용
    - name과 description 필수 포함
    - SKILL.md는 5000 단어 이내
-   - 한국어로 작성
+   - 영어로 작성 (에이전트 토큰 효율성 및 국제 호환성)
+   - description은 한국어 유지 가능 (트리거용)
 
 2. **디렉토리 구조**:
    ```
@@ -40,38 +41,44 @@ Swift Agent Skills에 기여해 주셔서 감사합니다! 🎉
 #### YAML Frontmatter
 ```yaml
 ---
-title: 규칙 제목
+title: Rule Title (in English)
 impact: CRITICAL | HIGH | MEDIUM-HIGH | MEDIUM | LOW-MEDIUM | LOW
-impactDescription: 예상 효과 (예: 2-5× 성능 향상)
-tags: 태그1, 태그2, 태그3
+impactDescription: Expected improvement (e.g., Prevent memory leaks, 2-5× performance boost)
+tags: tag1, tag2, tag3
 ---
 ```
 
 #### 본문 구조
 ```markdown
-## 규칙 제목
+## Rule Title
 
-규칙에 대한 간단한 설명 (1-2문장)
+Brief description of the rule (1-2 sentences in English)
 
-**잘못된 예시:**
-
-```swift
-// ❌ 잘못된 코드
-```
-
-**올바른 예시:**
+**Bad Example:**
 
 ```swift
-// ✅ 올바른 코드
+// ❌ Bad code
+class Example {
+    // Problematic implementation
+}
 ```
 
-**추가 설명:**
-- 왜 이 규칙이 중요한지
-- 언제 적용해야 하는지
-- 주의사항
+**Good Example:**
 
-**참고 자료:**
-- 공식 문서 링크
+```swift
+// ✅ Good code
+class Example {
+    // Correct implementation
+}
+```
+
+**Additional Explanation:**
+- Why this rule is important
+- When to apply it
+- Cautions and considerations
+
+**References:**
+- Official documentation links
 ```
 
 ### 코드 스타일

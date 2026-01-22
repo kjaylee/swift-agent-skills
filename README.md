@@ -18,14 +18,11 @@ Swift 및 SwiftUI 성능 최적화 가이드라인입니다. 5개 카테고리�
 - 메모리 사용량 또는 앱 성능 최적화 시
 
 **다루는 카테고리:**
-- 메모리 관리 및 ARC (CRITICAL)
-- 성능 최적화 (CRITICAL)
-- 동시성 (HIGH)
-- 타입 안전성 (MEDIUM-HIGH)
-- 코드 품질 (MEDIUM)
-- SwiftUI 최적화 (MEDIUM)
-- 에러 처리 (LOW-MEDIUM)
-- 고급 패턴 (LOW)
+- 메모리 관리 및 ARC (CRITICAL) - 3개 규칙
+- 성능 최적화 (CRITICAL) - 4개 규칙
+- 동시성 (HIGH) - 4개 규칙
+- 타입 안전성 (MEDIUM-HIGH) - 3개 규칙
+- SwiftUI 최적화 (MEDIUM) - 3개 규칙
 
 ## 설치
 
