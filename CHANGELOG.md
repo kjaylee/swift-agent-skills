@@ -16,6 +16,12 @@ Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩�
   - swiftui-* (3개): SwiftUI Optimization rules
   - type-* (3개): Type Safety rules
 
+### Improved
+- install.sh: 디렉토리 생성 및 파일 복사 시 권한 체크 추가
+- install.sh: 실패 시 명확한 에러 메시지 출력
+- validate-skills.sh: skills 디렉토리 미존재 시 상세한 가이드 제공
+- validate-skills.sh: 디렉토리 읽기 권한 체크 추가
+
 ### Fixed
 - README.md에 명시된 규칙 개수 정정 (25개 이상 → 17개)
 - 카테고리 개수 정정 (8개 → 5개 실제 구현)

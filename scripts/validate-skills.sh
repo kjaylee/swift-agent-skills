@@ -96,6 +96,21 @@ validate_rule_md() {
 # 스킬 디렉토리 탐색
 if [ ! -d "$SKILLS_DIR" ]; then
     echo -e "${RED}❌ Skills directory not found: $SKILLS_DIR${NC}"
+    echo ""
+    echo "This script should be run from the repository root or scripts directory."
+    echo "Expected directory structure:"
+    echo "  repository-root/"
+    echo "    ├── skills/"
+    echo "    └── scripts/"
+    echo ""
+    echo "Current working directory: $(pwd)"
+    exit 1
+fi
+
+# 디렉토리 읽기 권한 확인
+if [ ! -r "$SKILLS_DIR" ]; then
+    echo -e "${RED}❌ Cannot read skills directory: $SKILLS_DIR${NC}"
+    echo "Please check directory permissions."
     exit 1
 fi
 

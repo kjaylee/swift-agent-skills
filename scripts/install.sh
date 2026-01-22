@@ -72,11 +72,26 @@ esac
 # 설치 디렉토리 생성
 echo ""
 echo "📁 Creating installation directory..."
-mkdir -p "$INSTALL_DIR"
+if ! mkdir -p "$INSTALL_DIR"; then
+    echo -e "${RED}Error: Failed to create directory '$INSTALL_DIR'${NC}"
+    echo "Please check if you have write permissions for this location."
+    exit 1
+fi
+
+# 디렉토리 쓰기 권한 확인
+if [ ! -w "$INSTALL_DIR" ]; then
+    echo -e "${RED}Error: No write permission for directory '$INSTALL_DIR'${NC}"
+    echo "Please check directory permissions and try again."
+    exit 1
+fi
 
 # 스킬 복사
 echo "📦 Copying skills..."
-cp -r "$SKILLS_SOURCE"/* "$INSTALL_DIR/"
+if ! cp -r "$SKILLS_SOURCE"/* "$INSTALL_DIR/"; then
+    echo -e "${RED}Error: Failed to copy skills to '$INSTALL_DIR'${NC}"
+    echo "Please check if the source directory exists and you have necessary permissions."
+    exit 1
+fi
 
 # 설치 확인
 INSTALLED_SKILLS=$(ls -d "$INSTALL_DIR"/*/ 2>/dev/null | wc -l | tr -d ' ')
