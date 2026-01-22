@@ -1,38 +1,38 @@
 ---
-title: 강한 순환 참조 방지
+title: Avoid Retain Cycles
 impact: CRITICAL
-impactDescription: 메모리 누수 방지, 앱 크래시 및 메모리 경고 감소
+impactDescription: Prevent memory leaks, reduce app crashes and memory warnings
 tags: memory-management, arc, retain-cycle, weak, unowned
 ---
 
-## 강한 순환 참조 방지
+## Avoid Retain Cycles
 
-클로저, delegate, 양방향 참조에서 강한 순환 참조(retain cycle)를 방지하여 메모리 누수를 막습니다.
+Prevent retain cycles in closures, delegates, and bidirectional references to avoid memory leaks.
 
-**잘못된 예시 (강한 순환 참조 발생):**
+**Bad Example (Retain Cycle Occurs):**
 
 ```swift
 class ViewController: UIViewController {
     var onUpdate: (() -> Void)?
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // ❌ self를 강하게 캡처하여 순환 참조 발생
+
+        // ❌ Creates retain cycle by strongly capturing self
         onUpdate = {
             self.updateUI()
             print(self.title ?? "")
         }
     }
-    
+
     func updateUI() {
-        // UI 업데이트
+        // Update UI
     }
 }
 
-// Delegate 패턴에서의 순환 참조
+// Retain cycle in delegate pattern
 class DataManager {
-    // ❌ strong 참조로 순환 참조 발생
+    // ❌ Creates retain cycle with strong reference
     var delegate: DataManagerDelegate?
 }
 
@@ -42,42 +42,42 @@ protocol DataManagerDelegate: AnyObject {
 
 class Controller: DataManagerDelegate {
     let dataManager = DataManager()
-    
+
     init() {
-        dataManager.delegate = self  // 순환 참조!
+        dataManager.delegate = self  // Retain cycle!
     }
-    
+
     func dataDidUpdate() {
-        // 처리
+        // Handle update
     }
 }
 ```
 
-**올바른 예시 (순환 참조 방지):**
+**Good Example (Retain Cycle Prevented):**
 
 ```swift
 class ViewController: UIViewController {
     var onUpdate: (() -> Void)?
-    
+
     override func viewDidLoad() {
         super.viewDidLoad()
-        
-        // ✅ [weak self] 사용으로 순환 참조 방지
+
+        // ✅ Prevents retain cycle using [weak self]
         onUpdate = { [weak self] in
             guard let self = self else { return }
             self.updateUI()
             print(self.title ?? "")
         }
     }
-    
+
     func updateUI() {
-        // UI 업데이트
+        // Update UI
     }
 }
 
-// Delegate 패턴에서 weak 사용
+// Using weak in delegate pattern
 class DataManager {
-    // ✅ weak 참조로 순환 참조 방지
+    // ✅ Prevents retain cycle with weak reference
     weak var delegate: DataManagerDelegate?
 }
 
@@ -87,25 +87,25 @@ protocol DataManagerDelegate: AnyObject {
 
 class Controller: DataManagerDelegate {
     let dataManager = DataManager()
-    
+
     init() {
-        dataManager.delegate = self  // 안전!
+        dataManager.delegate = self  // Safe!
     }
-    
+
     func dataDidUpdate() {
-        // 처리
+        // Handle update
     }
 }
 ```
 
-**추가 설명:**
+**Additional Explanation:**
 
-- **클로저 캡처**: 클로저에서 `self`를 사용할 때는 항상 `[weak self]` 또는 `[unowned self]` 사용을 고려하세요
-- **Delegate 패턴**: Delegate는 항상 `weak`으로 선언하세요 (`weak var delegate: SomeDelegate?`)
-- **양방향 참조**: 부모-자식 관계에서 자식이 부모를 참조할 때는 `weak` 사용하세요
-- **unowned vs weak**: 객체가 절대 `nil`이 되지 않을 것이 확실하면 `unowned`, 그렇지 않으면 `weak` 사용하세요
+- **Closure Capture**: Always consider using `[weak self]` or `[unowned self]` when using `self` in closures
+- **Delegate Pattern**: Always declare delegates as `weak` (`weak var delegate: SomeDelegate?`)
+- **Bidirectional References**: Use `weak` when a child references its parent in parent-child relationships
+- **unowned vs weak**: Use `unowned` only when certain the object will never be `nil`, otherwise use `weak`
 
-**참고 자료:**
+**References:**
 
-- [Swift ARC 공식 문서](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)
+- [Swift ARC Official Documentation](https://docs.swift.org/swift-book/documentation/the-swift-programming-language/automaticreferencecounting/)
 - [WWDC: Understanding Swift Performance](https://developer.apple.com/videos/play/wwdc2016/416/)

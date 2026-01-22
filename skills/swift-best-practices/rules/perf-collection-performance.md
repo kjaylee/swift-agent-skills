@@ -1,89 +1,89 @@
 ---
-title: 컬렉션 성능 최적화
+title: Collection Performance Optimization
 impact: CRITICAL
-impactDescription: 2-5× 성능 향상, 메모리 할당 감소
+impactDescription: 2-5× performance improvement, reduced memory allocation
 tags: performance, collections, array, dictionary, set, optimization
 ---
 
-## 컬렉션 성능 최적화
+## Collection Performance Optimization
 
-적절한 컬렉션 타입 선택과 효율적인 사용 패턴으로 성능을 최적화합니다.
+Optimize performance by selecting appropriate collection types and using efficient patterns.
 
-**잘못된 예시 (비효율적인 컬렉션 사용):**
+**Bad Example (inefficient collection usage):**
 
 ```swift
-// ❌ 중복 체크에 Array 사용 (O(n) 연산)
+// ❌ Using Array for duplicate checking (O(n) operation)
 var users: [String] = []
 
 func addUser(_ name: String) {
-    if !users.contains(name) {  // O(n) 검색
+    if !users.contains(name) {  // O(n) search
         users.append(name)
     }
 }
 
-// ❌ 반복적인 배열 중간 삽입/삭제
+// ❌ Repeated insertion/deletion in the middle of array
 func removeAllOddNumbers(from numbers: inout [Int]) {
     for i in (0..<numbers.count).reversed() {
         if numbers[i] % 2 != 0 {
-            numbers.remove(at: i)  // O(n) 연산이 반복됨
+            numbers.remove(at: i)  // O(n) operation repeated
         }
     }
 }
 
-// ❌ 용량 예약 없이 대량 데이터 추가
+// ❌ Adding bulk data without capacity reservation
 func generate LargeArray() -> [Int] {
     var result: [Int] = []
     for i in 0..<100_000 {
-        result.append(i)  // 반복적인 재할당
+        result.append(i)  // Repeated reallocation
     }
     return result
 }
 
-// ❌ Dictionary 키로 커스텀 타입 사용 (Hashable 미구현)
+// ❌ Using custom type as Dictionary key (Hashable not implemented)
 struct User {
     let id: Int
     let name: String
 }
 
-var userCache: [User: Data] = [:]  // 컴파일 에러!
+var userCache: [User: Data] = [:]  // Compile error!
 ```
 
-**올바른 예시 (효율적인 컬렉션 사용):**
+**Good Example (efficient collection usage):**
 
 ```swift
-// ✅ 중복 체크에는 Set 사용 (O(1) 연산)
+// ✅ Use Set for duplicate checking (O(1) operation)
 var users: Set<String> = []
 
 func addUser(_ name: String) {
-    users.insert(name)  // O(1) 연산, 자동으로 중복 방지
+    users.insert(name)  // O(1) operation, automatically prevents duplicates
 }
 
-// ✅ filter로 효율적인 제거
+// ✅ Efficient removal with filter
 func removeAllOddNumbers(from numbers: inout [Int]) {
-    numbers = numbers.filter { $0 % 2 == 0 }  // 한 번에 처리
+    numbers = numbers.filter { $0 % 2 == 0 }  // Process all at once
 }
 
-// 또는 removeAll(where:) 사용
+// Or use removeAll(where:)
 func removeAllOddNumbersInPlace(from numbers: inout [Int]) {
-    numbers.removeAll(where: { $0 % 2 != 0 })  // 제자리 수정
+    numbers.removeAll(where: { $0 % 2 != 0 })  // In-place modification
 }
 
-// ✅ 용량 미리 예약
+// ✅ Reserve capacity in advance
 func generateLargeArray() -> [Int] {
     var result: [Int] = []
-    result.reserveCapacity(100_000)  // 메모리 미리 할당
+    result.reserveCapacity(100_000)  // Pre-allocate memory
     for i in 0..<100_000 {
-        result.append(i)  // 재할당 없음
+        result.append(i)  // No reallocation
     }
     return result
 }
 
-// 또는
+// Or
 func generateLargeArrayBetter() -> [Int] {
-    return Array(0..<100_000)  // 더 효율적
+    return Array(0..<100_000)  // More efficient
 }
 
-// ✅ Hashable 구현으로 Dictionary 키 사용 가능
+// ✅ Implement Hashable to enable Dictionary key usage
 struct User: Hashable {
     let id: Int
     let name: String
@@ -91,109 +91,109 @@ struct User: Hashable {
 
 var userCache: [User: Data] = [:]
 
-// ✅ 적절한 컬렉션 타입 선택
+// ✅ Choosing appropriate collection types
 class DataManager {
-    // 순서 유지, 인덱스 접근 필요 → Array
+    // Maintain order, need index access → Array
     var items: [Item] = []
-    
-    // 고유값, 빠른 조회 필요 → Set
+
+    // Unique values, need fast lookup → Set
     var uniqueIDs: Set<UUID> = []
-    
-    // 키-값 매핑, 빠른 조회 필요 → Dictionary
+
+    // Key-value mapping, need fast lookup → Dictionary
     var itemsById: [UUID: Item] = [:]
-    
-    // ✅ 적절한 메서드 사용
+
+    // ✅ Using appropriate methods
     func updateItem(_ item: Item) {
-        // firstIndex(where:)로 검색
+        // Search with firstIndex(where:)
         if let index = items.firstIndex(where: { $0.id == item.id }) {
             items[index] = item
         }
     }
-    
-    // ✅ Dictionary로 빠른 조회
+
+    // ✅ Fast lookup with Dictionary
     func getItem(by id: UUID) -> Item? {
         return itemsById[id]  // O(1)
     }
 }
 
-// ✅ 대용량 데이터 효율적 처리
+// ✅ Efficient processing of large data
 class ImageProcessor {
-    // lazy로 지연 평가
+    // Lazy evaluation with lazy
     func processImages(_ urls: [URL]) -> [UIImage] {
         return urls.compactMap { url in
-            // 한번에 메모리에 올리지 않고 순차 처리
+            // Process sequentially without loading all into memory
             loadImage(from: url)
         }
     }
-    
-    // 또는 Sequence protocol 활용
+
+    // Or utilize Sequence protocol
     func processImagesLazy(_ urls: [URL]) -> LazyMapSequence<[URL], UIImage?> {
         return urls.lazy.map { loadImage(from: $0) }
     }
-    
+
     private func loadImage(from url: URL) -> UIImage? {
-        // 이미지 로드
+        // Load image
         return nil
     }
 }
 
-// ✅ ContiguousArray로 추가 최적화 (값 타입만 포함하는 경우)
+// ✅ Additional optimization with ContiguousArray (when containing only value types)
 struct FastArray {
-    // class나 @objc 프로토콜이 없으면 더 빠름
+    // Faster when no classes or @objc protocols
     var values: ContiguousArray<Int> = []
 }
 
-// ✅ ArraySlice로 부분 배열 효율적 처리
+// ✅ Efficient sub-array processing with ArraySlice
 func processChunk(_ numbers: [Int]) {
-    let middleChunk = numbers[10..<20]  // ArraySlice, 복사 없음
-    
-    // ArraySlice로 처리
+    let middleChunk = numbers[10..<20]  // ArraySlice, no copy
+
+    // Process with ArraySlice
     processSlice(middleChunk)
-    
-    // 장기 저장 시에는 Array로 변환
+
+    // Convert to Array for long-term storage
     let permanentCopy = Array(middleChunk)
 }
 
 func processSlice(_ slice: ArraySlice<Int>) {
-    // 슬라이스 처리 (원본 참조, 복사 없음)
+    // Process slice (references original, no copy)
     print(slice.count)
 }
 ```
 
-**추가 설명:**
+**Additional Explanation:**
 
-**컬렉션 선택 가이드:**
-- **Array**: 순서 유지, 인덱스 접근, 같은 값 중복 가능
-- **Set**: 고유값, 순서 무관, 빠른 멤버십 테스트 (O(1))
-- **Dictionary**: 키-값 매핑, 빠른 조회 (O(1))
+**Collection Selection Guide:**
+- **Array**: Maintain order, index access, allow duplicate values
+- **Set**: Unique values, order irrelevant, fast membership test (O(1))
+- **Dictionary**: Key-value mapping, fast lookup (O(1))
 
-**성능 팁:**
-1. **용량 예약**: 크기를 알면 `reserveCapacity()` 사용
-2. **적절한 연산**: `contains`는 Set에서, 인덱스 접근은 Array에서
-3. **lazy 평가**: 대용량 데이터는 `lazy` 사용
-4. **ArraySlice**: 임시 부분 배열은 ArraySlice로
-5. **removeAll(where:)**: 조건부 삭제는 한 번에
+**Performance Tips:**
+1. **Capacity reservation**: Use `reserveCapacity()` when size is known
+2. **Appropriate operations**: `contains` for Set, index access for Array
+3. **lazy evaluation**: Use `lazy` for large data
+4. **ArraySlice**: Use ArraySlice for temporary sub-arrays
+5. **removeAll(where:)**: Conditional deletion all at once
 
-**시간 복잡도 비교:**
+**Time Complexity Comparison:**
 ```swift
 // Array
 array.contains(element)          // O(n)
-array.append(element)            // O(1) 평균, O(n) 최악
+array.append(element)            // O(1) average, O(n) worst
 array.remove(at: index)          // O(n)
 array[index]                     // O(1)
 
 // Set
-set.contains(element)            // O(1) 평균
-set.insert(element)              // O(1) 평균
-set.remove(element)              // O(1) 평균
+set.contains(element)            // O(1) average
+set.insert(element)              // O(1) average
+set.remove(element)              // O(1) average
 
 // Dictionary
-dict[key]                        // O(1) 평균
-dict[key] = value                // O(1) 평균
-dict.removeValue(forKey: key)    // O(1) 평균
+dict[key]                        // O(1) average
+dict[key] = value                // O(1) average
+dict.removeValue(forKey: key)    // O(1) average
 ```
 
-**참고 자료:**
+**References:**
 
 - [Swift Standard Library - Collections](https://developer.apple.com/documentation/swift/collections)
 - [WWDC: High Performance Auto Layout](https://developer.apple.com/videos/play/wwdc2018/220/)

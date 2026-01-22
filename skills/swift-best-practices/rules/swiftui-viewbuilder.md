@@ -1,25 +1,25 @@
 ---
-title: ViewBuilder 최적화
+title: ViewBuilder Optimization
 impact: MEDIUM
-impactDescription: 뷰 생성 비용 감소, 복잡한 뷰 계층 성능 향상
+impactDescription: Reduces view creation cost, improves performance for complex view hierarchies
 tags: swiftui, viewbuilder, performance, view-composition
 ---
 
-## ViewBuilder 최적화
+## ViewBuilder Optimization
 
-@ViewBuilder를 효율적으로 사용하여 SwiftUI 뷰 성능을 최적화합니다.
+Use @ViewBuilder efficiently to optimize SwiftUI view performance.
 
-**잘못된 예시 (비효율적인 ViewBuilder 사용):**
+**Bad Example (inefficient ViewBuilder usage):**
 
 ```swift
-// ❌ 불필要한 AnyView 사용
+// ❌ Unnecessary AnyView usage
 struct ContentView: View {
     let showDetail: Bool
-    
+
     var body: some View {
         VStack {
             if showDetail {
-                AnyView(DetailView())  // ❌ 타입 정보 손실, 성능 저하
+                AnyView(DetailView())  // ❌ Type information loss, performance degradation
             } else {
                 AnyView(SummaryView())
             }
@@ -27,10 +27,10 @@ struct ContentView: View {
     }
 }
 
-// ❌ 복잡한 중첩 조건문
+// ❌ Complex nested conditionals
 struct ComplexView: View {
     let state: ViewState
-    
+
     var body: some View {
         VStack {
             if state == .loading {
@@ -54,15 +54,15 @@ struct ComplexView: View {
     }
 }
 
-// ❌ 반복되는 modifier
+// ❌ Repeated modifiers
 struct ItemsList: View {
     let items: [Item]
-    
+
     var body: some View {
         VStack {
             ForEach(items) { item in
                 Text(item.name)
-                    .font(.headline)  // ❌ 매번 반복
+                    .font(.headline)  // ❌ Repeated for each item
                     .foregroundColor(.blue)
                     .padding()
             }
@@ -71,18 +71,18 @@ struct ItemsList: View {
 }
 ```
 
-**올바른 예시 (최적화된 ViewBuilder):**
+**Good Example (optimized ViewBuilder):**
 
 ```swift
-// ✅ Group을 사용하여 타입 보존
+// ✅ Use Group to preserve types
 struct ContentView: View {
     let showDetail: Bool
-    
+
     @ViewBuilder
     var body: some View {
         VStack {
             if showDetail {
-                DetailView()  // ✅ 타입 보존
+                DetailView()  // ✅ Type preserved
             } else {
                 SummaryView()
             }
@@ -90,7 +90,7 @@ struct ContentView: View {
     }
 }
 
-// ✅ 상태별 뷰를 분리하여 명확성 향상
+// ✅ Separate views by state for better clarity
 enum ViewState {
     case loading
     case loaded([Item])
@@ -100,13 +100,13 @@ enum ViewState {
 
 struct ContentView: View {
     let state: ViewState
-    
+
     var body: some View {
         VStack {
             stateView
         }
     }
-    
+
     @ViewBuilder
     private var stateView: some View {
         switch state {
@@ -120,7 +120,7 @@ struct ContentView: View {
             EmptyStateView()
         }
     }
-    
+
     @ViewBuilder
     private func loadedView(items: [Item]) -> some View {
         if items.isEmpty {
@@ -133,17 +133,17 @@ struct ContentView: View {
     }
 }
 
-// ✅ Style modifier로 공통 스타일 적용
+// ✅ Apply common styles with Style modifier
 struct ItemsList: View {
     let items: [Item]
-    
+
     var body: some View {
         VStack {
             ForEach(items) { item in
                 Text(item.name)
             }
         }
-        .modifier(ItemsListStyle())  // ✅ 한 번만 적용
+        .modifier(ItemsListStyle())  // ✅ Apply once
     }
 }
 
@@ -156,7 +156,7 @@ struct ItemsListStyle: ViewModifier {
     }
 }
 
-// 또는 extension으로
+// Or with extension
 extension View {
     func itemsListStyle() -> some View {
         self
@@ -166,16 +166,16 @@ extension View {
     }
 }
 
-// ✅ @ViewBuilder로 커스텀 컨테이너
+// ✅ Custom container with @ViewBuilder
 struct Card<Content: View>: View {
     let title: String
     @ViewBuilder let content: () -> Content
-    
+
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(title)
                 .font(.headline)
-            
+
             content()
         }
         .padding()
@@ -185,7 +185,7 @@ struct Card<Content: View>: View {
     }
 }
 
-// 사용
+// Usage
 Card(title: "User Info") {
     Text("Name: John")
     Text("Age: 30")
@@ -195,19 +195,19 @@ Card(title: "User Info") {
     }
 }
 
-// ✅ buildEither로 조건부 뷰 최적화
+// ✅ Optimize conditional views with buildEither
 struct OptimizedConditionalView: View {
     let isExpanded: Bool
-    
+
     var body: some View {
         VStack {
             headerView
         }
     }
-    
+
     @ViewBuilder
     private var headerView: some View {
-        // ✅ 조건에 따라 다른 타입 반환 가능
+        // ✅ Can return different types based on condition
         if isExpanded {
             ExpandedHeader()
         } else {
@@ -216,18 +216,18 @@ struct OptimizedConditionalView: View {
     }
 }
 
-// ✅ buildOptional로 선택적 뷰
+// ✅ Optional views with buildOptional
 struct ProfileView: View {
     let user: User
-    
+
     var body: some View {
         VStack {
             Text(user.name)
-            
-            premiumBadge  // ✅ 조건부로 표시
+
+            premiumBadge  // ✅ Conditionally displayed
         }
     }
-    
+
     @ViewBuilder
     private var premiumBadge: some View {
         if user.isPremium {
@@ -237,16 +237,16 @@ struct ProfileView: View {
     }
 }
 
-// ✅ buildArray로 동적 뷰 생성
+// ✅ Dynamic view creation with buildArray
 struct DynamicList: View {
     let sections: [Section]
-    
+
     var body: some View {
         VStack {
             buildSections()
         }
     }
-    
+
     @ViewBuilder
     private func buildSections() -> some View {
         ForEach(sections) { section in
@@ -255,10 +255,10 @@ struct DynamicList: View {
     }
 }
 
-// ✅ 복잡한 조건을 computed property로
+// ✅ Complex conditions as computed properties
 struct DashboardView: View {
     @StateObject private var viewModel: DashboardViewModel
-    
+
     var body: some View {
         ScrollView {
             VStack(spacing: 16) {
@@ -268,21 +268,21 @@ struct DashboardView: View {
             }
         }
     }
-    
+
     @ViewBuilder
     private var headerSection: some View {
         if let user = viewModel.currentUser {
             UserHeaderView(user: user)
         }
     }
-    
+
     @ViewBuilder
     private var statsSection: some View {
         if !viewModel.stats.isEmpty {
             StatsGrid(stats: viewModel.stats)
         }
     }
-    
+
     @ViewBuilder
     private var recentActivitySection: some View {
         if !viewModel.recentActivities.isEmpty {
@@ -293,7 +293,7 @@ struct DashboardView: View {
     }
 }
 
-// ✅ ViewBuilder로 DSL 스타일 API
+// ✅ DSL-style API with ViewBuilder
 struct FormBuilder {
     @ViewBuilder
     static func buildForm(@ViewBuilder content: () -> some View) -> some View {
@@ -304,23 +304,23 @@ struct FormBuilder {
     }
 }
 
-// 사용
+// Usage
 FormBuilder.buildForm {
     Text("Username")
         .font(.caption)
     TextField("Enter username", text: $username)
-    
+
     Text("Password")
         .font(.caption)
     SecureField("Enter password", text: $password)
 }
 
-// ✅ 타입 안전한 조건부 렌더링
+// ✅ Type-safe conditional rendering
 struct TypeSafeView<T: View, F: View>: View {
     let condition: Bool
     let trueContent: T
     let falseContent: F
-    
+
     init(
         _ condition: Bool,
         @ViewBuilder true trueContent: () -> T,
@@ -330,7 +330,7 @@ struct TypeSafeView<T: View, F: View>: View {
         self.trueContent = trueContent()
         self.falseContent = falseContent()
     }
-    
+
     var body: some View {
         if condition {
             trueContent
@@ -340,7 +340,7 @@ struct TypeSafeView<T: View, F: View>: View {
     }
 }
 
-// 사용
+// Usage
 TypeSafeView(isLoggedIn) {
     DashboardView()
 } false: {
@@ -348,44 +348,44 @@ TypeSafeView(isLoggedIn) {
 }
 ```
 
-**추가 설명:**
+**Additional Explanation:**
 
-**@ViewBuilder의 역할:**
-- 여러 뷰를 하나의 뷰로 결합
-- 조건문과 반복문 사용 가능
-- 타입 안전성 유지
+**Role of @ViewBuilder:**
+- Combines multiple views into a single view
+- Allows use of conditionals and loops
+- Maintains type safety
 
-**ViewBuilder 빌드 메서드:**
-1. `buildBlock`: 여러 뷰 결합
-2. `buildEither`: if-else 처리
-3. `buildOptional`: if만 있는 경우
-4. `buildArray`: ForEach 처리
-5. `buildExpression`: 개별 뷰 처리
+**ViewBuilder Build Methods:**
+1. `buildBlock`: Combines multiple views
+2. `buildEither`: Handles if-else
+3. `buildOptional`: Handles if-only cases
+4. `buildArray`: Handles ForEach
+5. `buildExpression`: Handles individual views
 
-**최적화 팁:**
+**Optimization Tips:**
 
-1. **AnyView 피하기**:
+1. **Avoid AnyView**:
 ```swift
-// ❌ 나쁨
+// ❌ Bad
 var body: some View {
     AnyView(content)
 }
 
-// ✅ 좋음
+// ✅ Good
 @ViewBuilder
 var body: some View {
     content
 }
 ```
 
-2. **공통 modifier 추출**:
+2. **Extract common modifiers**:
 ```swift
-// ❌ 반복
+// ❌ Repeated
 ForEach(items) { item in
     Text(item).font(.title).padding()
 }
 
-// ✅ 한 번만
+// ✅ Once only
 VStack {
     ForEach(items) { Text($0) }
 }
@@ -393,7 +393,7 @@ VStack {
 .padding()
 ```
 
-3. **복잡한 조건은 분리**:
+3. **Separate complex conditions**:
 ```swift
 @ViewBuilder
 private var complexView: some View {
@@ -405,12 +405,12 @@ private var complexView: some View {
 }
 ```
 
-**주의사항:**
-- @ViewBuilder는 최대 10개 하위 뷰 제한 (Group으로 우회 가능)
-- AnyView는 최후의 수단으로만 사용
-- 성능 중요한 곳에서는 타입 보존이 중요
+**Caveats:**
+- @ViewBuilder has a limit of 10 child views (can be worked around with Group)
+- AnyView should only be used as a last resort
+- Type preservation is important in performance-critical areas
 
-**참고 자료:**
+**References:**
 
 - [SwiftUI ViewBuilder](https://developer.apple.com/documentation/swiftui/viewbuilder)
 - [WWDC: Demystify SwiftUI](https://developer.apple.com/videos/play/wwdc2021/10022/)

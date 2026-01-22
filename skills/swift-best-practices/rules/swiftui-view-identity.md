@@ -1,50 +1,50 @@
 ---
-title: SwiftUI View Identity 관리
+title: SwiftUI View Identity Management
 impact: MEDIUM
-impactDescription: 불필요한 뷰 재생성 방지, UI 성능 향상
+impactDescription: Prevents unnecessary view recreation, improves UI performance
 tags: swiftui, view-identity, performance, id, ForEach
 ---
 
-## SwiftUI View Identity 관리
+## SwiftUI View Identity Management
 
-SwiftUI의 View Identity를 올바르게 관리하여 불필요한 뷰 재생성과 상태 손실을 방지합니다.
+Properly manage SwiftUI View Identity to prevent unnecessary view recreation and state loss.
 
-**잘못된 예시 (잘못된 identity 관리):**
+**Bad Example (incorrect identity management):**
 
 ```swift
-// ❌ ForEach에서 index 사용
+// ❌ Using index in ForEach
 struct ListView: View {
     let items: [String]
-    
+
     var body: some View {
         List {
             ForEach(items.indices, id: \.self) { index in
-                Text(items[index])  // ⚠️ 항목 순서 변경 시 문제
+                Text(items[index])  // ⚠️ Issues when item order changes
             }
         }
     }
 }
 
-// ❌ 불안정한 ID
+// ❌ Unstable ID
 struct UserRow: View {
     let user: User
-    
+
     var body: some View {
         HStack {
             Text(user.name)
         }
-        .id(UUID())  // ❌ 매번 새로운 ID 생성
+        .id(UUID())  // ❌ Generates new ID every time
     }
 }
 
-// ❌ 조건부 렌더링에서 identity 미지정
+// ❌ Unspecified identity in conditional rendering
 struct ContentView: View {
     @State private var showDetail = false
-    
+
     var body: some View {
         VStack {
             if showDetail {
-                DetailView()  // ⚠️ 토글할 때마다 새로 생성
+                DetailView()  // ⚠️ Recreated each time it toggles
             } else {
                 SummaryView()
             }
@@ -53,10 +53,10 @@ struct ContentView: View {
 }
 ```
 
-**올바른 예시 (올바른 identity 관리):**
+**Good Example (correct identity management):**
 
 ```swift
-// ✅ Identifiable 프로토콜 준수
+// ✅ Conform to Identifiable protocol
 struct Item: Identifiable {
     let id: UUID
     let name: String
@@ -64,7 +64,7 @@ struct Item: Identifiable {
 
 struct ListView: View {
     let items: [Item]
-    
+
     var body: some View {
         List {
             ForEach(items) { item in
@@ -74,28 +74,28 @@ struct ListView: View {
     }
 }
 
-// ✅ 안정적인 ID 사용
+// ✅ Use stable ID
 struct UserRow: View {
     let user: User
-    
+
     var body: some View {
         HStack {
             Text(user.name)
         }
-        .id(user.id)  // ✅ 안정적인 ID
+        .id(user.id)  // ✅ Stable ID
     }
 }
 
-// ✅ 명시적 ID로 view identity 제어
+// ✅ Control view identity with explicit ID
 struct ContentView: View {
     @State private var selectedTab = 0
-    
+
     var body: some View {
         TabView(selection: $selectedTab) {
             HomeView()
                 .tag(0)
-                .id(0)  // ✅ 탭별로 고유 identity
-            
+                .id(0)  // ✅ Unique identity per tab
+
             ProfileView()
                 .tag(1)
                 .id(1)
@@ -103,16 +103,16 @@ struct ContentView: View {
     }
 }
 
-// ✅ 조건부 뷰에 명시적 ID
+// ✅ Explicit ID for conditional views
 struct DetailContainer: View {
     @State private var showDetail = false
     let itemID: UUID
-    
+
     var body: some View {
         VStack {
             if showDetail {
                 DetailView(itemID: itemID)
-                    .id("detail-\(itemID)")  // ✅ 고유 identity 유지
+                    .id("detail-\(itemID)")  // ✅ Maintain unique identity
             } else {
                 SummaryView(itemID: itemID)
                     .id("summary-\(itemID)")
@@ -121,24 +121,24 @@ struct DetailContainer: View {
     }
 }
 
-// ✅ 데이터 변경 시 뷰 리셋
+// ✅ Reset view when data changes
 struct FormView: View {
     @State private var userData: UserData
     let userID: UUID
-    
+
     var body: some View {
         Form {
             TextField("Name", text: $userData.name)
             TextField("Email", text: $userData.email)
         }
-        .id(userID)  // ✅ userID가 변경되면 폼 리셋
+        .id(userID)  // ✅ Form resets when userID changes
     }
 }
 
-// ✅ 애니메이션에서 identity 활용
+// ✅ Leverage identity in animations
 struct AnimatedList: View {
     @State private var items: [Item] = []
-    
+
     var body: some View {
         List {
             ForEach(items) { item in
@@ -147,19 +147,19 @@ struct AnimatedList: View {
             }
             .onDelete(perform: deleteItems)
         }
-        .animation(.default, value: items)  // ✅ items 변경 시 애니메이션
+        .animation(.default, value: items)  // ✅ Animate on items change
     }
-    
+
     func deleteItems(at offsets: IndexSet) {
         items.remove(atOffsets: offsets)
     }
 }
 
-// ✅ Namespace로 뷰 간 매칭
+// ✅ Match views with Namespace
 struct MatchedGeometryView: View {
     @State private var isExpanded = false
     @Namespace private var animation
-    
+
     var body: some View {
         VStack {
             if !isExpanded {
@@ -182,7 +182,7 @@ struct MatchedGeometryView: View {
     }
 }
 
-// ✅ 복잡한 리스트에서 ID 관리
+// ✅ ID management in complex lists
 struct Message: Identifiable {
     let id: UUID
     let text: String
@@ -191,19 +191,19 @@ struct Message: Identifiable {
 
 struct ChatView: View {
     @State private var messages: [Message] = []
-    
+
     var body: some View {
         ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack {
                     ForEach(messages) { message in
                         MessageRow(message: message)
-                            .id(message.id)  // ✅ 각 메시지의 identity 명확
+                            .id(message.id)  // ✅ Clear identity for each message
                     }
                 }
             }
             .onChange(of: messages.count) { _ in
-                // 마지막 메시지로 스크롤
+                // Scroll to last message
                 if let lastMessage = messages.last {
                     proxy.scrollTo(lastMessage.id)
                 }
@@ -214,39 +214,39 @@ struct ChatView: View {
 
 struct MessageRow: View {
     let message: Message
-    
+
     var body: some View {
         Text(message.text)
     }
 }
 ```
 
-**추가 설명:**
+**Additional Explanation:**
 
-**View Identity란?**
-- SwiftUI가 뷰를 구분하고 업데이트를 추적하는 방법
-- 같은 identity면 상태 유지, 다른 identity면 새로 생성
+**What is View Identity?**
+- How SwiftUI distinguishes and tracks view updates
+- Same identity maintains state, different identity creates anew
 
-**Identity 결정 요소:**
-1. **구조적 위치**: 뷰 계층에서의 위치
-2. **타입**: View의 타입
-3. **명시적 ID**: `.id()` modifier로 지정
+**Identity Determination Factors:**
+1. **Structural position**: Position in view hierarchy
+2. **Type**: Type of the View
+3. **Explicit ID**: Specified with `.id()` modifier
 
-**언제 `.id()` 사용:**
-- ForEach에서 항목을 구분할 때
-- 조건부 뷰의 상태를 리셋할 때
-- 같은 타입의 여러 뷰를 구분할 때
-- ScrollView에서 특정 위치로 스크롤할 때
+**When to use `.id()`:**
+- Distinguishing items in ForEach
+- Resetting state of conditional views
+- Differentiating multiple views of same type
+- Scrolling to specific position in ScrollView
 
 **Identifiable vs id(_:):**
 ```swift
-// Identifiable 프로토콜
+// Identifiable protocol
 struct Item: Identifiable {
     let id: UUID
     let name: String
 }
 
-ForEach(items) { item in  // id 불필요
+ForEach(items) { item in  // id not needed
     Text(item.name)
 }
 
@@ -255,18 +255,18 @@ struct NonIdentifiable {
     let name: String
 }
 
-ForEach(items, id: \.name) { item in  // name을 ID로 사용
+ForEach(items, id: \.name) { item in  // Use name as ID
     Text(item.name)
 }
 ```
 
-**주의사항:**
-- ID는 안정적이고 고유해야 함
-- UUID()나 Random 값을 ID로 사용하지 마세요
-- Index를 ID로 사용하면 항목 재정렬 시 문제 발생
-- `.id()`는 뷰 재생성을 강제하므로 신중하게 사용
+**Caveats:**
+- IDs must be stable and unique
+- Don't use UUID() or Random values as IDs
+- Using index as ID causes issues when reordering items
+- `.id()` forces view recreation, so use judiciously
 
-**참고 자료:**
+**References:**
 
 - [SwiftUI View Identity](https://developer.apple.com/documentation/swiftui/view-identity)
 - [WWDC: Demystify SwiftUI](https://developer.apple.com/videos/play/wwdc2021/10022/)

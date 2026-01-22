@@ -7,9 +7,19 @@ Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩�
 
 ## [Unreleased]
 
+### Changed
+- SKILL.md를 영문으로 변환하여 에이전트 토큰 효율성 향상 및 국제 사용 가능
+- 17개 규칙 파일 모두 영문으로 변환 (한글 → 영문)
+  - arc-* (3개): Memory Management & ARC rules
+  - perf-* (4개): Performance Optimization rules
+  - concurrency-* (4개): Concurrency rules
+  - swiftui-* (3개): SwiftUI Optimization rules
+  - type-* (3개): Type Safety rules
+
 ### Fixed
 - README.md에 명시된 규칙 개수 정정 (25개 이상 → 17개)
 - 카테고리 개수 정정 (8개 → 5개 실제 구현)
+- SKILL.md 카테고리 목록을 실제 구현된 5개로 수정
 - .gitignore에 .claude/ 디렉토리 추가하여 로컬 설정 파일 보호
 
 ### Planned
