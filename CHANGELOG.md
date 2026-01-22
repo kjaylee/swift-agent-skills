@@ -7,7 +7,21 @@ Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩�
 
 ## [Unreleased]
 
+## [1.1.0] - TBD
+
 ### Added
+- GitHub 이슈 및 PR 템플릿으로 기여자 경험 개선
+  - Bug Report 템플릿 (.github/ISSUE_TEMPLATE/bug_report.md)
+  - Feature Request 템플릿 (.github/ISSUE_TEMPLATE/feature_request.md)
+  - Pull Request 템플릿 (.github/PULL_REQUEST_TEMPLATE.md)
+- VERSION 파일을 통한 중앙화된 버전 관리
+- bump-version.sh 스크립트로 자동 버전 업데이트
+- Release 자동화 워크플로우 (.github/workflows/release.yml)
+  - 태그 푸시 시 자동으로 GitHub Release 생성
+  - CHANGELOG에서 릴리스 노트 자동 추출
+  - 스킬 ZIP 파일 자동 업로드
+
+### Added (v1.0.0에서 추가된 항목)
 - 9개 새로운 규칙 추가로 프로젝트 완성 (17개 → 26개 규칙)
 - **Error Handling** 카테고리 (3개 규칙):
   - error-result-vs-throws: Result 타입 vs throws 선택
