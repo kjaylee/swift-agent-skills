@@ -35,6 +35,9 @@ yarn.lock
 *.swo
 *~
 
+# Agent configurations
+.claude/
+
 # Temporary files
 *.tmp
 *.temp

@@ -7,6 +7,11 @@ Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩�
 
 ## [Unreleased]
 
+### Fixed
+- README.md에 명시된 규칙 개수 정정 (25개 이상 → 17개)
+- 카테고리 개수 정정 (8개 → 5개 실제 구현)
+- .gitignore에 .claude/ 디렉토리 추가하여 로컬 설정 파일 보호
+
 ### Planned
 - `swift-testing` 스킬 - XCTest 및 Swift Testing 베스트 프랙티스
 - `swift-package-manager` 스킬 - SPM 패키지 관리 가이드
