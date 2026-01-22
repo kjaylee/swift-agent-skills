@@ -188,7 +188,7 @@ struct FastData {
 class SlowerData {
     let value: Int
     init(value: Int) {
-        self.value = Int
+        self.value = value
     }
 }
 

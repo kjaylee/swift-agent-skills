@@ -31,7 +31,7 @@ func removeAllOddNumbers(from numbers: inout [Int]) {
 }
 
 // ❌ Adding bulk data without capacity reservation
-func generate LargeArray() -> [Int] {
+func generateLargeArray() -> [Int] {
     var result: [Int] = []
     for i in 0..<100_000 {
         result.append(i)  // Repeated reallocation
