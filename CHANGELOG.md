@@ -7,6 +7,21 @@ Swift Agent Skills의 모든 주요 변경사항이 이 파일에 문서화됩�
 
 ## [Unreleased]
 
+### Added
+- 9개 새로운 규칙 추가로 프로젝트 완성 (17개 → 26개 규칙)
+- **Error Handling** 카테고리 (3개 규칙):
+  - error-result-vs-throws: Result 타입 vs throws 선택
+  - error-custom-errors: 커스텀 에러 타입 설계
+  - error-error-propagation: 에러 전파 패턴
+- **Code Quality** 카테고리 (3개 규칙):
+  - quality-protocol-oriented: Protocol-Oriented Programming
+  - quality-solid-principles: SOLID 원칙 적용
+  - quality-naming-conventions: Swift 네이밍 컨벤션
+- **Advanced Patterns** 카테고리 (3개 규칙):
+  - advanced-property-wrappers: Property Wrapper 활용
+  - advanced-result-builders: Result Builder 패턴
+  - advanced-opaque-types: Opaque Type 사용
+
 ### Changed
 - SKILL.md를 영문으로 변환하여 에이전트 토큰 효율성 향상 및 국제 사용 가능
 - 17개 규칙 파일 모두 영문으로 변환 (한글 → 영문)

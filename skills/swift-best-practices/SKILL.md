@@ -9,7 +9,7 @@ metadata:
 
 # Swift Best Practices
 
-A comprehensive performance optimization guide for Swift and SwiftUI applications. Includes 17 rules across 5 categories, prioritized by impact to guide automatic refactoring and code generation.
+A comprehensive performance optimization guide for Swift and SwiftUI applications. Includes 26 rules across 8 categories, prioritized by impact to guide automatic refactoring and code generation.
 
 ## When to Apply
 
@@ -30,6 +30,9 @@ Refer to these guidelines when:
 | 3 | Concurrency | HIGH | `concurrency-` |
 | 4 | Type Safety | MEDIUM-HIGH | `type-` |
 | 5 | SwiftUI Optimization | MEDIUM | `swiftui-` |
+| 6 | Code Quality | MEDIUM | `quality-` |
+| 7 | Error Handling | LOW-MEDIUM | `error-` |
+| 8 | Advanced Patterns | LOW | `advanced-` |
 
 ## Quick Reference
 
@@ -79,6 +82,33 @@ Reducing unnecessary view re-renders improves UI responsiveness.
 - Manage view identity correctly
 - Use @State, @Binding, @ObservedObject appropriately
 - Optimize ViewBuilder
+
+### 6. Code Quality (MEDIUM)
+
+Protocol-Oriented Programming and SOLID principles improve maintainability.
+
+**Key Rules:**
+- Leverage Protocol-Oriented Programming
+- Apply SOLID principles
+- Follow Swift naming conventions
+
+### 7. Error Handling (LOW-MEDIUM)
+
+Clear error handling makes debugging easier.
+
+**Key Rules:**
+- Choose between Result type and throws appropriately
+- Design meaningful custom error types
+- Use proper error propagation patterns
+
+### 8. Advanced Patterns (LOW)
+
+Advanced patterns useful in specific cases.
+
+**Key Rules:**
+- Utilize property wrappers for common patterns
+- Create DSLs with result builders
+- Use opaque types appropriately
 
 ## Usage
 
